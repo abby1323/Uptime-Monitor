@@ -30,7 +30,7 @@ public class MonitoredUrl {
     @Column(nullable = false)
     private LocalDateTime createdAt;
 
-    @OneToMany(mappedBy = "monitoredURL",
+    @OneToMany(mappedBy = "monitoredUrl",
                 cascade = CascadeType.ALL,
                 orphanRemoval = true)
     private List<HealthCheck> healthChecks;

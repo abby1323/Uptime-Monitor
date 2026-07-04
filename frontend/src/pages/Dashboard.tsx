@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
-import { Button, Container, Paper, Stack, Typography } from "@mui/material";
+import { Alert,Button, Container, Paper, Stack, Typography } from "@mui/material";
 import AddIcon from "@mui/icons-material/Add";
 
 import Navbar from "../components/layout/Navbar";
@@ -18,6 +18,7 @@ function Dashboard() {
 
     const [urls, setUrls] = useState<HealthCheckResponse[]>([]);
     const [loading, setLoading] = useState<boolean>(true);
+    const [error,setError] = useState<string | null>(null);
 
     const loadUrls = async () => {
         try {
@@ -25,6 +26,7 @@ function Dashboard() {
             setUrls(response);
         } catch (error) {
             console.error("Failed to load URLs", error);
+            setError("Failed to load URLs. Is the backend running?");
         } finally {
             setLoading(false);
         }
@@ -36,6 +38,7 @@ function Dashboard() {
             await loadUrls();
         } catch (error) {
             console.error(error);
+            setError("Failed to delete URL. Please try again");
         }
     };
 
@@ -97,6 +100,14 @@ function Dashboard() {
                             Add URL
                         </Button>
                     </Stack>
+                    {error && (
+                        <Alert 
+                            severity="error"
+                            sx={{mb:2}}
+                            onClose={()=> setError(null)}
+                    >{error}
+                    </Alert>
+                    )}
 
                     {urls.length === 0 ? (
                         <EmptyState />

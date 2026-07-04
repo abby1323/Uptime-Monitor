@@ -36,7 +36,7 @@ public class MonitoredUrlService {
                 {
                     long responseTime = System.currentTimeMillis()-start;
                     HealthCheck healthCheck = HealthCheck.builder()
-                            .monitoredURL(monitoredURL)
+                            .monitoredUrl(monitoredURL)
                             .statusCode(response.statusCode().value())
                             .responseTimeMs(responseTime)
                             .lastCheck(LocalDateTime.now())
@@ -50,7 +50,7 @@ public class MonitoredUrlService {
                 .onErrorResume(ex ->{
                     long responseTime = System.currentTimeMillis() - start;
                     HealthCheck healthCheck = HealthCheck.builder()
-                            .monitoredURL(monitoredURL)
+                            .monitoredUrl(monitoredURL)
                             .statusCode(0)
                             .responseTimeMs(responseTime)
                             .isUp(false)
@@ -81,7 +81,7 @@ public class MonitoredUrlService {
         return urls.stream()
                 .map(url -> {
                     List<HealthCheck> checks = healthCheckRepository
-                            .findByMonitoredUrlIdOrderByLastCheckDesc(url.getId());
+                            .findByMonitoredUrl_IdOrderByLastCheckDesc(url.getId());
                     if(checks.isEmpty())
                         return null;
                     return toResponse(checks.get(0));
@@ -93,7 +93,7 @@ public class MonitoredUrlService {
 
 
     public List<HealthCheckResponse> getHistoryById(Long id) {
-        List<HealthCheck> healthChecks = healthCheckRepository.findByMonitoredUrlId(id);
+        List<HealthCheck> healthChecks = healthCheckRepository.findByMonitoredUrl_IdOrderByLastCheckDesc(id);
         return healthChecks.stream()
                 .map(this::toResponse)
                 .toList();
@@ -101,13 +101,14 @@ public class MonitoredUrlService {
 
     private HealthCheckResponse toResponse(HealthCheck healthCheck) {
         return HealthCheckResponse.builder()
-                .url(healthCheck.getMonitoredURL().getMonitoredURL())
-                .createdAt(healthCheck.getMonitoredURL().getCreatedAt())
+                .urlId(healthCheck.getMonitoredUrl().getId())
+                .url(healthCheck.getMonitoredUrl().getMonitoredURL())
+                .createdAt(healthCheck.getMonitoredUrl().getCreatedAt())
                 .lastCheck(healthCheck.getLastCheck())
                 .responseTime(healthCheck.getResponseTimeMs())
                 .statusCode(healthCheck.getStatusCode())
                 .errorMessage(healthCheck.getErrorMessage())
-                .isUp(healthCheck.getIsUp())
+                .up(healthCheck.getIsUp())
                 .build();
     }
 

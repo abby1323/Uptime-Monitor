@@ -1,5 +1,6 @@
 package com.tetriz_ai.uptime_monitor.dto;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.Builder;
 import lombok.Data;
 
@@ -12,7 +13,8 @@ public class HealthCheckResponse {
     private String url;
     private int statusCode;
     private Long responseTime;
-    private boolean isUp;
+    @JsonProperty("isUp")
+    private boolean up;
     private LocalDateTime lastCheck;
     private LocalDateTime createdAt;
     private String errorMessage;

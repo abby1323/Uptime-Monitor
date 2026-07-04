@@ -8,6 +8,5 @@ import java.util.List;
 
 @Repository
 public interface HealthCheckRepository extends JpaRepository<HealthCheck,Long> {
-    List<HealthCheck> findByMonitoredUrlIdOrderByLastCheckDesc(Long monitoredUrlId);
-    List<HealthCheck> findByMonitoredUrlId(Long id);
+    List<HealthCheck> findByMonitoredUrl_IdOrderByLastCheckDesc(Long id);
     }

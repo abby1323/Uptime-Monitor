@@ -15,7 +15,8 @@ public class WebClientConfig {
     public WebClient webClient(){
         HttpClient httpClient = HttpClient
                 .create()
-                .responseTimeout(Duration.ofSeconds(5));
+                .responseTimeout(Duration.ofSeconds(5))
+                .followRedirect(true);
         return WebClient.builder()
                 .clientConnector(new ReactorClientHttpConnector(httpClient))
                 .build();

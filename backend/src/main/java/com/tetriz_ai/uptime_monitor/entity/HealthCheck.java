@@ -29,5 +29,5 @@ public class HealthCheck {
     private String errorMessage;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    private MonitoredUrl monitoredURL;
+    private MonitoredUrl monitoredUrl;
 }
